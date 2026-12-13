@@ -1,19 +1,17 @@
 
+def summarize_transactions(transactions):
+    return {
+        "count": len(transactions),
+        "total": sum(transactions),
+        "average": sum(transactions) / max(1, len(transactions)),
+        "minimum": min(transactions) if transactions else 0,
+        "maximum": max(transactions) if transactions else 0,
+    }
+
+
 def summarize_sales(sales):
-    result = {}
-    result["count"] = len(sales)
-    result["total"] = sum(sales)
-    result["average"] = result["total"] / max(1, result["count"])
-    result["minimum"] = min(sales) if sales else 0
-    result["maximum"] = max(sales) if sales else 0
-    return result
+    return summarize_transactions(sales)
 
 
 def summarize_purchases(purchases):
-    result = {}
-    result["count"] = len(purchases)
-    result["total"] = sum(purchases)
-    result["average"] = result["total"] / max(1, result["count"])
-    result["minimum"] = min(purchases) if purchases else 0
-    result["maximum"] = max(purchases) if purchases else 0
-    return result
+    return summarize_transactions(purchases)
